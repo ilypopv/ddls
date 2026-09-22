@@ -1,93 +1,96 @@
-# DataDriveLS
+# Data-Driven Life Sciences
 
+A self-paced training program that gives practicing bioinformatics and cheminformatics engineers practical foundations in data analysis, statistics, machine learning, data engineering, and reproducible research.
 
+Clinical-trial data is the primary applied domain. Chemical and biomedical-text examples provide additional perspectives without requiring deep specialization in genetics, protein modeling, or advanced molecular modeling.
 
-## Getting started
+## Course Overview
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- **Format:** Self-paced
+- **Length:** 10 lessons
+- **Estimated effort:** 30–35 hours
+- **Typical lesson duration:** 2.5–3.5 hours (Lessons 8–10 may take longer)
+- **Primary language:** Python
+- **Primary application:** Clinical-trial data engineering and analysis
+- **Secondary applications:** Cheminformatics and biomedical literature
+- **Level:** Intermediate technical course; no prior machine-learning experience required
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+The program follows a single learning journey: frame a life-sciences problem, create trustworthy analysis-ready data, apply sound statistical and machine-learning methods, evaluate results without leakage, build a bounded biomedical LLM workflow, apply the foundations to clinical-trial data, and deliver a reproducible end-to-end project.
 
-## Add your files
+## Learning Outcomes
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+By the end of the program, a participant will be able to:
+
+1. Frame a life-sciences question as a descriptive, inferential, predictive, or information-retrieval task.
+2. Build reproducible Python analyses using environments, version control, parameterization, testing, and structured reporting.
+3. Validate, transform, join, and store scientific data using explicit schemas and provenance.
+4. Apply foundational statistical concepts, including effect estimation, confidence intervals, missingness, multiplicity, and confounding.
+5. Train and tune classical machine-learning models using reproducible pipelines.
+6. Design defensible evaluations using subject, group, temporal, site, batch, or scaffold-aware data splits.
+7. Recognize and prevent common forms of data leakage.
+8. Assess discrimination, calibration, uncertainty, applicability, and dataset shift.
+9. Build a bounded biomedical retrieval and LLM tool-use workflow with citations and structured outputs.
+10. Understand the structure and purpose of clinical-trial data, including source-level and analysis-level datasets.
+11. Perform a reproducible analysis of common clinical-trial endpoints.
+12. Communicate assumptions, limitations, uncertainty, provenance, and responsible-use constraints.
+
+## Course Index
+
+| # | Lesson | Domain Focus |
+| ---: | --- | --- |
+| 1 | [Life-Sciences Data and Problem Framing](modules/01_life_sciences_data_and_problem_framing/README.md) | Cross-domain orientation |
+| 2 | [Reproducible Data Analysis in Python](modules/02_reproducible_data_analysis_in_python/README.md) | Domain-agnostic engineering foundations |
+| 3 | [Analysis-Ready Data Engineering](modules/03_analysis_ready_data_engineering/README.md) | Clinical and chemical tabular data |
+| 4 | [Statistics and Experimental Design for Life Sciences](modules/04_statistics_and_experimental_design/README.md) | General life-sciences statistical reasoning |
+| 5 | [Classical Machine Learning](modules/05_classical_machine_learning/README.md) | Clinical and chemical-property modeling |
+| 6 | [Evaluation, Leakage, and Uncertainty](modules/06_evaluation_leakage_and_uncertainty/README.md) | Clinical and chemical model evaluation |
+| 7 | [Biomedical LLM Agent Pipelines](modules/07_biomedical_llm_agent_pipelines/README.md) | Biomedical literature and trial-record retrieval |
+| 8 | [Clinical-Trial Data Foundations](modules/08_clinical_trial_data_foundations/README.md) | Clinical-trial data standards and transformation |
+| 9 | [Clinical-Trial Data Analysis](modules/09_clinical_trial_data_analysis/README.md) | Clinical-trial endpoint analysis |
+| 10 | [End-to-End Capstone](modules/10_end_to_end_capstone/README.md) | Integrated clinical-trial analysis or biomedical evidence agent |
+
+## Target Audience
+
+**Primary:** Bioinformatics and cheminformatics engineers who are comfortable analyzing and transforming scientific data, have practical Python experience, and need transferable data foundations rather than deep training in one biological modality.
+
+**Secondary:** Data analysts, scientists, and engineers entering life sciences; clinical-data specialists seeking Python-based analytical foundations; life-sciences subject-matter experts moving toward computational work.
+
+## Prerequisites
+
+- Working knowledge of Python
+- Basic use of Jupyter notebooks
+- Familiarity with Git and the command line
+- Basic SQL or relational-data concepts
+- Experience with at least one scientific or life-sciences data type
+
+No prior experience with machine learning, deep learning, distributed computing, clinical-data interchange standards, or LLM application development is assumed. Introductory statistics are helpful but not required.
+
+## Technical Baseline
+
+The course standardizes on a small toolset to minimize setup overhead: Python, a modern environment manager, JupyterLab, pandas/Polars, DuckDB, Pandera, SciPy/statsmodels, scikit-learn, a gradient-boosting library, a provider-neutral LLM interface, Pydantic/JSON Schema, pytest, Parquet, Quarto, Git, and a provided container image.
+
+## Repository Structure
 
 ```
-cd existing_repo
-git remote add origin https://git.epam.com/ilia_popov2/datadrivels.git
-git branch -M main
-git push -uf origin main
+.
+├── README.md          # This file — course overview and index
+├── STYLE_GUIDE.md      # The course "bible": pedagogy, structure, and formatting rules
+└── modules/
+    ├── 01_life_sciences_data_and_problem_framing/
+    ├── 02_reproducible_data_analysis_in_python/
+    ├── ...
+    └── 10_end_to_end_capstone/
 ```
 
-## Integrate with your tools
+Each module directory contains a lesson file with metadata frontmatter, structured content following the standard lesson blueprint, and placeholder sections ready to be filled in.
 
-- [ ] [Set up project integrations](https://git.epam.com/ilia_popov2/datadrivels/-/settings/integrations)
+## Writing New Lesson Content
 
-## Collaborate with your team
+Before drafting or editing any lesson:
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+1. **Read [`STYLE_GUIDE.md`](STYLE_GUIDE.md) first.** It defines the pedagogical principles, the six-part lesson blueprint (Learning Objectives, Prerequisites, Theoretical Foundations, Practical/Code Implementation, Real-World Life Sciences Case Study, Summary & Exercises), and the formatting rules for Markdown, code, math, and dataset references.
+2. **Fill in placeholders in structural order.** Each lesson file already contains the correct headings, drawn from the authoritative course plan. Replace each `_Placeholder: ..._` block with real content; do not remove or reorder the surrounding headings without updating this index.
+3. **Keep the poor-practice/improved-practice contrast in code sections.** This is the course's primary teaching device for practical sections — do not replace it with a single "correct" snippet shown in isolation.
+4. **Use role-based, generic framing for scenarios.** Do not invent fictional company or brand names for case studies; refer to roles and functions (e.g., "the study statistician," "the pipeline owner") instead.
+5. **Keep every dataset synthetic or openly licensed.** No real patient data should be required or implied anywhere in the course.
+6. **Update this index** if you add, remove, or rename a lesson file.
