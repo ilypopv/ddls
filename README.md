@@ -94,3 +94,64 @@ Before drafting or editing any lesson:
 4. **Use role-based, generic framing for scenarios.** Do not invent fictional company or brand names for case studies; refer to roles and functions (e.g., "the study statistician," "the pipeline owner") instead.
 5. **Keep every dataset synthetic or openly licensed.** No real patient data should be required or implied anywhere in the course.
 6. **Update this index** if you add, remove, or rename a lesson file.
+
+## Authoring with Subagents
+
+The repo ships role agents that work in OpenCode, Claude Code, and Copilot CLI.
+Run them from the repo root so the tool discovers its agent directory
+(`.opencode/agents/`, `.claude/agents/`, `.github/agents/`).
+
+| Agent | OpenCode | Claude Code / Copilot CLI | What it does |
+| --- | --- | --- | --- |
+| Researcher | `course/researcher` | `course-researcher` | Collects verified web sources into `modules/NN_*/sources/` |
+| Coverage | `course/coverage` | `course-coverage` | Audits plan-topic coverage, reports gaps (writes nothing) |
+| Reviewers (×6) | `course/review-intern // junior // middle // senior // lead // cto` | `course-review-*` | Independent role review: scores 1–10, simulated reading time, verdict |
+| Synthesis | `course/review-synthesis` | `course-review-synthesis` | Merges the six reviews into a prioritized fix list |
+
+Copy-paste invocations (`5` = your lesson number):
+
+**Researcher** — collects verified sources into `modules/NN_*/sources/`:
+
+```text
+opencode:  Use the course/researcher subagent to collect sources for lesson 5.
+claude:    claude -p "Use the course-researcher subagent to collect sources for lesson 5." --permission-mode acceptEdits
+copilot:   copilot --agent=course-researcher -p "Collect sources for lesson 5."
+```
+
+**Coverage** — read-only audit, writes nothing:
+
+```text
+opencode:  Use the course/coverage subagent to audit lesson 5 coverage.
+claude:    claude -p "Use the course-coverage subagent to audit lesson 5 coverage."
+copilot:   copilot --agent=course-coverage -p "Audit lesson 5 coverage."
+```
+
+**Reviewers** — run all six with ONE message so they work in parallel without seeing each other:
+
+```text
+opencode (one message):
+Use the course/review-intern subagent to review lesson 5. Also use the course/review-junior
+subagent to review lesson 5. Also use the course/review-middle subagent to review lesson 5.
+Also use the course/review-senior subagent to review lesson 5. Also use the
+course/review-lead subagent to review lesson 5. Also use the course/review-cto
+subagent to review lesson 5.
+
+claude (one message, same pattern with dashed names):
+Use the course-review-intern subagent to review lesson 5. Also use the course-review-junior
+subagent ... (repeat for middle, senior, lead, cto).
+
+copilot: /agent → pick each reviewer, or: copilot --agent=course-review-senior -p "Review lesson 5."
+```
+
+**Synthesis** — paste the six reports into the request:
+
+```text
+opencode:  Use the course/review-synthesis subagent to merge these six reviews: <paste reports>
+claude:    Use the course-review-synthesis subagent to merge these six reviews: <paste reports>
+copilot:   /agent → course-review-synthesis, then paste the reports.
+```
+
+Typical flow: researcher → review `sources/` → coverage audit → draft the lesson →
+all six reviewers in one parallel batch → paste their reports into the synthesizer.
+Agent behavior lives in `.agents/course/` (single source of truth); tool folders
+hold frontmatter-only wrappers — edit the canonical files, never the wrappers.
