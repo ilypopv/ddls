@@ -153,7 +153,34 @@ Think of it as a tug-of-war: one side pulls the coefficients towards whatever fi
 
 ### Decision Trees and Gradient-Boosted Trees
 
-_Placeholder: introduce tree-based models and why boosting improves on a single tree._
+Linear models add up steady effects, but many patterns in life sciences don't work that way. The risk of a side effect might stay low until kidney function falls below a certain level, and then rise sharply, but only for participants on the higher dose. A compound's solubility might hardly change with size until it passes a threshold. Clinicians often reason through cases like these with flowcharts: "if this, then check that." A decision tree learns exactly that kind of flowchart from data.
+
+> **Decision tree** — a model that predicts by asking a sequence of yes/no questions about the features, such as "is eGFR (a standard measure of kidney function) below 60?" and then "is the dose above 20 mg?". Each final branch, called a *leaf*, gives a prediction: the average outcome of the training examples that ended up there (regression), or the share of each category among them (classification).
+
+The tree learns its questions one at a time. At each step it picks the feature and cut-off that best split the examples into groups that are more alike in their outcome, then repeats the process inside each group.
+
+Trees handle thresholds and combinations of features naturally, and a small tree is easy to read and discuss with a clinician or chemist. They also don't care about the units or scale of a feature. Only the order of the values matters, because every question is just "above or below this value?". A single tree has two big weaknesses, though. If it's allowed to grow deep, it keeps splitting until it has memorized the training data (overfitting). And it's *unstable*: a few changed examples can produce a completely different tree.
+
+#### Gradient boosting: many small trees working together
+
+Gradient boosting keeps the strengths of trees and fixes most of their weaknesses. Instead of one large tree, it builds many small ones *in sequence*. The first tree makes rough predictions. The second tree is trained on the errors the first one made, the third on the errors that still remain, and so on. The final prediction is the sum of all the trees' small contributions. It's a bit like editing a draft many times, where each round fixes some of the mistakes left over from the last one.
+
+> **Gradient-boosted trees** — a model built from many small decision trees added one after another, each trained to correct the errors that the trees before it still make.
+
+A few settings control how this goes:
+
+- **Learning rate:** how much each new tree is allowed to change the prediction. Smaller steps learn more slowly but usually give more reliable models.
+- **Number of trees and their size:** more and larger trees can capture more complex patterns, but also make overfitting easier.
+- **Early stopping:** stop adding trees once performance on data held back from training stops improving.
+
+Because each tree is small and only nudges the prediction a little, the combined model can capture thresholds and interactions without memorizing noise as easily as one big tree would. On tables of participants or compounds, gradient-boosted trees are among the strongest classical methods available.
+
+#### Things to watch out for
+
+- **They're harder to look inside.** One small tree is readable. Hundreds of trees added together are not. Understanding what drives their predictions needs the tools in *Permutation Importance and Responsible Interpretation of SHAP*.
+- **They can still overfit.** The settings above have to be chosen carefully (see *Hyperparameter Selection*), especially with a few hundred examples.
+- **They don't extrapolate.** Tree predictions change in steps and level off beyond the values seen in training. For a compound much larger than any training compound, or a dose above the studied range, the model simply repeats predictions from the edge of its experience.
+- **Always compare them with the linear baseline.** If gradient-boosted trees don't clearly beat a regularized linear model, the simpler, more interpretable model is usually the better choice.
 
 ### Numerical and Categorical Preprocessing
 
