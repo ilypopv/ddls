@@ -1,6 +1,6 @@
 # Lesson 5: Classical Machine Learning
 
-> **Scope of this version (author note).** This is a work-in-progress draft. It contains the Learning Objectives, Prerequisites, and the first part of the Theoretical Foundations. *Theoretical Foundations is still in progress*: *Predictive Task Formulation*, *Baselines*, *Linear and Logistic Regression*, and *Regularization* are written (the last two are awaiting review), and the remaining subsections are placeholders. *Practical / Code Implementation*, the *Real-World Life Sciences Case Study*, *Summary & Exercises*, and References will be written in a later phase. Their placeholders below are intentionally left in place.
+> **Scope of this version (author note).** This is a work-in-progress draft. It contains the *Learning Objectives* and *Prerequisites*; the *Theoretical Foundations* section is still in progress. *Practical / Code Implementation*, the *Real-World Life Sciences Case Study*, and *Summary & Exercises* will be written in a later phase. Their placeholders below are intentionally left in place.
 
 ## Learning Objectives
 
@@ -94,7 +94,7 @@ For regression, results are often reported as **$R^2$** ("R-squared"): the share
 
 ### Linear and Logistic Regression
 
-Once we know what the baselines score, the next step is the simplest model that actually *uses* the features. For most tabular problems in life sciences, that's a linear model.
+Once we know how a simple baseline performs, the next step is to try a model that uses the features. For many tabular problems in life sciences, a linear model is a natural starting point.
 
 Imagine predicting how much a participant's systolic blood pressure will drop by week 12. A linear model works a bit like a clinician's mental arithmetic: start from a typical value, then adjust it for each piece of information. A higher starting blood pressure might mean a larger drop, a higher dose adds a little more, and older age takes a little away. Each feature gets its own weight, and the prediction is the sum.
 
@@ -102,7 +102,7 @@ Imagine predicting how much a participant's systolic blood pressure will drop by
 
 > **Coefficient** — the weight a linear model gives a feature: how much the prediction changes when that feature goes up by one unit, with all other features held the same.
 
-During training, the model chooses the coefficients that bring its predictions as close as possible to the observed outcomes in the training data.
+During training, the model chooses the coefficients that bring its predictions as close as possible to the observed outcomes in the training data. Linear regression typically does this by minimizing the *squared prediction errors*, that is, the squared differences between its predictions and the observed values.
 
 #### Logistic regression: the same idea for yes/no questions
 
@@ -110,13 +110,15 @@ For a category, such as responder vs. non-responder or active vs. inactive, a pl
 
 > **Logistic regression** — despite its name, a *classification* model. It combines features in a weighted sum, like linear regression, and turns the result into the probability of one of two outcomes, for example the probability that a participant responds.
 
-Its coefficients can be converted into **odds ratios**, which many readers know from medical papers. An odds ratio of 2 means that each one-unit increase in that feature doubles the odds of the outcome.
+Logistic regression typically minimizes *log loss*, which measures how well its predicted probabilities match the observed outcomes.
 
-Both models are fast, work reasonably well with a few hundred participants or compounds, and have coefficients that a domain expert can read and question. That makes them the natural **interpretable baseline**: if a more complex model can't clearly beat them, the simpler model usually wins.
+To read its coefficients, it helps to know about odds. The **odds** of an outcome are its probability divided by the probability that it doesn't happen. A participant with a 75% chance of responding has odds of 75 to 25, or 3 to 1. The **log-odds** is simply the logarithm of the odds. It's the internal scale on which logistic regression adds up its weighted features, before the S-shaped curve turns the result into a probability. A coefficient is the change in log-odds for a one-unit increase in that feature, and it can be converted into an **odds ratio**, which many readers know from medical papers. An odds ratio of 2 means that each one-unit increase in that feature doubles the odds of the outcome.
+
+Both models are fast, work reasonably well with a few hundred participants or compounds, and have coefficients that a domain expert can read and question. That makes them a natural **interpretable baseline**: if a more complex model can't clearly beat them, the simpler model usually wins.
 
 #### Things to watch out for
 
-- **They assume straight-line effects.** If a dose's effect depends on kidney function, or solubility drops sharply above a certain molecular size, a linear model misses it unless we add features that describe it (see *Feature Engineering*).
+- **They assume steady, straight-line effects.** In linear regression, each extra unit of a feature shifts the prediction by the same amount, whatever the other features are. Logistic regression makes the same assumption on the log-odds scale, so the effect on the probability itself flattens out near 0% and 100%. If a dose's effect depends on kidney function, or solubility drops sharply above a certain molecular size, these models miss the pattern unless we add features that describe it, such as a combined dose-and-kidney-function feature (see *Feature Engineering*).
 - **Coefficient size depends on units.** A coefficient per milligram looks tiny next to one per gram, even for the same effect. Compare coefficients only when features are on comparable scales (see *Numerical and Categorical Preprocessing*).
 - **Related features share the credit.** If both body weight and BMI are included, the model can split their influence between them unpredictably, so their individual coefficients are hard to trust.
 - **A coefficient is not a causal effect.** It's an association the model found useful, and as Lesson 4 showed with confounding, an association can be driven by a third factor. Statistical analyses use these same models to *estimate* effects with careful design. Here we use them only to *predict* (see *When Statistical Analysis Is Preferable to Prediction*).
