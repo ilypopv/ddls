@@ -421,4 +421,75 @@ Deep neural architectures, molecular foundation models, and exhaustive algorithm
 
 ### Knowledge Check
 
-_Placeholder: 2-4 multiple-choice / true-false questions, each followed by a short rationale._
+**1.** A research team wants to predict whether a patient will experience a serious adverse event during a trial. They also want to know each patient's individual probability. What type of task is this?
+
+- a) Regression, because the output is a probability — a continuous number between 0 and 1
+- b) Neither — probability prediction requires a dedicated statistical framework, not a machine-learning model
+- c) Classification, because the outcome is a binary event; a classification model can still output a probability for each patient
+- d) Both regression and classification simultaneously
+
+<details>
+<summary>Show answer</summary>
+
+**c.** What determines the task type is the nature of the outcome — binary (event or no event) means classification. Classification models routinely output probabilities; that does not make the task a regression. Regression is used when the outcome itself is a continuous quantity, such as a lab value or a solubility measurement.
+</details>
+
+---
+
+**2.** A model predicting treatment response achieves 91% accuracy on a dataset where only 9% of participants responded. A colleague calls this an excellent result. What is missing from that assessment?
+
+- a) A model that always predicts non-response would also be 91% accurate, so the result means nothing without a baseline comparison
+- b) The colleague should check whether a gradient-boosted tree would do better
+- c) Accuracy above 90% is always reliable regardless of class distribution
+- d) The model needs to be retrained on a balanced dataset before accuracy can be interpreted
+
+<details>
+<summary>Show answer</summary>
+
+**a.** When one class is rare, a model can score very high accuracy by ignoring the rare class entirely. Comparing against the naive majority-class baseline — which costs nothing to compute — is the first step in judging whether the model has learned anything useful.
+</details>
+
+---
+
+**3.** When fitting a logistic regression model to predict drug response from 50 clinical features, why is it important to add a regularization penalty?
+
+- a) Regularization converts the logistic regression into a gradient-boosted tree, which handles more features
+- b) Without regularization, the model may fit the training data too closely by assigning large coefficients to noise, and perform poorly on new patients
+- c) Regularization removes correlated features from the model automatically
+- d) Regularization is only needed when the number of features exceeds 100
+
+<details>
+<summary>Show answer</summary>
+
+**b.** With many features relative to the number of subjects — common in clinical studies — an unregularized model can memorize the training data by inflating coefficients, a problem called overfitting. A regularization penalty keeps coefficients small, producing a model that generalizes better to patients not seen during training.
+</details>
+
+---
+
+**4.** Why must a preprocessing step such as imputation or scaling be fitted only on the training data, not on the full dataset before splitting?
+
+- a) Training data is larger, so fitting on it produces more accurate summary statistics
+- b) Preprocessing statistics computed on training data are automatically valid for any future test dataset
+- c) Fitting on the full dataset is acceptable as long as the test set is large enough
+- d) Fitting on the full dataset lets information from the test set influence the model, making the evaluation look better than it really is
+
+<details>
+<summary>Show answer</summary>
+
+**d.** If you compute the mean and standard deviation for scaling from all rows — including the test set — the model has already "seen" those test examples before evaluation. Keeping all preprocessing inside a pipeline that is fitted on training data only ensures that the test set is treated as genuinely new data.
+</details>
+
+---
+
+**5.** A clinical team wants to know whether a new biomarker is independently associated with disease progression after adjusting for age and baseline severity. They ask whether to build a predictive model or run a statistical analysis. What do you recommend?
+
+- a) A gradient-boosted tree, because it handles many features and captures nonlinear associations
+- b) Train both and compare — permutation importance from the predictive model will answer the association question
+- c) A statistical analysis with pre-specified covariates, because the question asks whether and how strongly the biomarker is associated with the outcome
+- d) PCA followed by clustering, to find patient subgroups in which the biomarker matters
+
+<details>
+<summary>Show answer</summary>
+
+**c.** Asking whether a specific variable is associated with an outcome, after accounting for other factors, is an inferential question. A pre-specified statistical model is designed to answer it with an effect estimate and uncertainty interval. A predictive model optimizes accuracy, not unbiased estimation; its feature importances reflect model reliance, not the strength or direction of a scientific association.
+</details>
