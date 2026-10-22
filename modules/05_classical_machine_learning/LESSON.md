@@ -186,7 +186,7 @@ Because each tree is small and only nudges the prediction a little, the combined
 
 Most algorithms used in this lesson work by doing arithmetic: multiplying weights, comparing values, adding up contributions. That means every feature must be expressed as a number, and many algorithms also care about the *scale* of those numbers.
 
-Consider a model predicting treatment response that uses both age (typically 20–80 years) and a lab value measured in nanomoles per litre (typically 0.001–0.05). Both carry useful information, but a one-unit increase in age and a one-unit increase in that lab value are not comparable—the model treats them identically unless we adjust. Regularization is especially sensitive to scale: features measured in different units need differently sized coefficients to represent comparable effects, so regularization can end up penalising some features more than others based on units alone.
+Consider a model predicting treatment response that uses both age (typically 20–80 years) and a lab value measured in nanomoles per litre (typically 0.001–0.05). Both carry useful information, but a one-unit increase in age and a one-unit increase in that lab value are not comparable—the model treats them identically unless we adjust. Regularization is especially sensitive to scale: features measured in different units need differently sized coefficients to represent comparable effects, so regularization can end up penalizing some features more than others based on units alone.
 
 > **Standardization** — rescaling a numeric feature so it has a mean of zero and a standard deviation of one, making a one-unit change in any feature correspond to one standard deviation and putting all features on a comparable footing.
 
@@ -267,7 +267,7 @@ Rare adverse events in clinical trials and the small fraction of active compound
 
 Three broad categories of mitigation exist:
 
-- **Class reweighting.** Tell the model to treat mistakes on the rare class as more costly during training. The model is penalised more for missing a minority-class example, so it learns to pay more attention to them.
+- **Class reweighting.** Tell the model to treat mistakes on the rare class as more costly during training. The model is penalized more for missing a minority-class example, so it learns to pay more attention to them.
 - **Resampling.** Adjust the training data directly: either oversample the minority class (repeat or synthesize minority-class examples) or undersample the majority class until the classes are more balanced.
 - **Threshold adjustment.** Classification models typically output a probability and then apply a cut-off (often 0.5 by default) to decide the final label. Lowering the cut-off makes the model more willing to predict the rare class, at the cost of more false positives. This shifts the precision–recall trade-off but does not retrain the model or improve its underlying probability estimates. Lesson 6 covers how to choose this cut-off carefully.
 
@@ -319,11 +319,15 @@ Packaging everything into one object has benefits beyond correctness. A single a
 
 When a dataset has dozens or hundreds of features, it is hard to understand its structure by looking at one variable at a time. Two complementary tools help with this kind of exploration before—or alongside—model fitting.
 
-**Principal component analysis (PCA)** summarizes the main sources of *linear* variation across many features into a small number of new combined variables called *principal components*. Note that high-variance directions are not necessarily the most biologically or clinically informative ones—a feature with small variance can still be predictive. The first component captures as much variation as possible, the second captures what is left, and so on. Plotting participants or compounds in this reduced space can reveal natural groupings, outliers, or dominant sources of structure. Lesson 4 noted that batch and site effects can dominate the variation in a dataset—a PCA plot coloured by site or batch makes this visible at a glance.
+Imagine a clinical study with 150 participants and 50 lab values each. Rather than scanning all 50 variables separately, you want to know: are there a few dominant patterns in the data? Where do the outliers sit? Do participants from different sites look systematically different? These are questions for principal component analysis.
 
-> **PCA (principal component analysis)** — a method that finds the directions of greatest variation in the features and projects the data onto a smaller number of combined variables, making structure in high-dimensional data visible.
+> **PCA (principal component analysis)** — a method that finds the directions of greatest *linear* variation in the features and projects the data onto a smaller number of combined variables called *principal components*, making structure in high-dimensional data visible.
 
-**Clustering** groups examples so that those within a group resemble each other more than they resemble those in other groups. In a clinical dataset, clustering might reveal participant subgroups with similar profiles; in chemistry, it might separate structurally distinct compound families.
+The first component captures as much variation as possible, the second captures what is left, and so on. Plotting participants or compounds in this reduced space can reveal natural groupings, outliers, or dominant sources of structure. Lesson 4 noted that batch and site effects can dominate the variation in a dataset—a PCA plot colored by site or batch makes this visible at a glance. Note that high-variance directions are not necessarily the most biologically or clinically informative ones—a feature with small variance can still be predictive.
+
+Sometimes the question is more open still: do certain participants naturally fall into subgroups, even without a labelled outcome? Do certain compounds separate into structurally distinct families? This is where clustering is useful.
+
+> **Clustering** — an unsupervised method that partitions examples into groups based on similarity, without using a known outcome. In a clinical dataset it might reveal participant subgroups with similar profiles; in chemistry, it might separate structurally distinct compound families.
 
 Both tools generally benefit from having features on comparable scales: without standardization, features with large numeric ranges tend to dominate, and the structure that appears can reflect measurement units rather than information content.
 
@@ -335,7 +339,7 @@ The key limitation of both tools is that their outputs are always exploratory, n
 
 #### Practical considerations
 
-- **Batch and site effects can look like biology.** If participants from one site cluster together, the structure may reflect data-collection differences rather than clinical subgroups (see Lesson 4). Colouring PCA plots by site, batch, and other known technical factors is a first check before interpreting any apparent biological structure.
+- **Batch and site effects can look like biology.** If participants from one site cluster together, the structure may reflect data-collection differences rather than clinical subgroups (see Lesson 4). Coloring PCA plots by site, batch, and other known technical factors is a first check before interpreting any apparent biological structure.
 - **Cluster count is a choice, not a discovery.** Most clustering methods require specifying how many clusters to find, or a related tuning parameter. The result changes with that choice, and there is rarely a single correct number.
 - **Numerical quality summaries help compare solutions, but do not validate meaning.** A silhouette score measures within-cluster cohesion and between-cluster separation for each example, and can favor certain cluster shapes or structures. It cannot confirm that the clusters are biologically or clinically meaningful.
 
