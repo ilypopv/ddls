@@ -184,6 +184,8 @@ Because each tree is small and only nudges the prediction a little, the combined
 
 ### Numerical and Categorical Preprocessing
 
+Choosing the right model is only part of the work—what the data feeding into it looks like matters just as much, and that is what the next few sections cover.
+
 Most algorithms used in this lesson work by doing arithmetic: multiplying weights, comparing values, adding up contributions. That means every feature must be expressed as a number, and many algorithms also care about the *scale* of those numbers.
 
 Consider a model predicting treatment response that uses both age (typically 20–80 years) and a lab value measured in nanomoles per litre (typically 0.001–0.05). Both carry useful information, but a one-unit increase in age and a one-unit increase in that lab value are not comparable—the model treats them identically unless we adjust. Regularization is especially sensitive to scale: features measured in different units need differently sized coefficients to represent comparable effects, so regularization can end up penalizing some features more than others based on units alone.
@@ -230,6 +232,8 @@ In chemistry, raw molecular structure must first be converted into numbers a mod
 - **More features can hurt.** Domain knowledge guides which features to add. Generating large numbers of automated combinations amplifies noise and makes overfitting more likely, especially with a few hundred examples.
 
 ### Missing-Value Handling
+
+Alongside deciding which features to include and how to engineer them is a related question: what to do when some feature values are simply absent.
 
 Missing values are routine in life-science data. A lab test may not be ordered for every participant. A participant may miss a visit. A physical property may not have been measured for a particular compound. Most algorithms cannot accept a missing value directly, so handling this before model fitting is essential.
 
@@ -316,6 +320,8 @@ Packaging everything into one object has benefits beyond correctness. A single a
 - **Column selection and feature engineering are also pipeline steps.** Decisions about which columns to include, or how to compute a feature such as change from baseline, belong in the pipeline rather than in ad-hoc preprocessing scripts run beforehand.
 
 ### PCA and Clustering as Exploratory Techniques
+
+All the tools discussed so far assume a known target outcome. PCA and clustering are different: they are used to explore the structure of the data itself, without one.
 
 When a dataset has dozens or hundreds of features, it is hard to understand its structure by looking at one variable at a time. Two complementary tools help with this kind of exploration before—or alongside—model fitting.
 
