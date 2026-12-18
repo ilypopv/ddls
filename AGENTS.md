@@ -13,7 +13,7 @@ Docs-only course repo. No code, build, test, lint, or CI — there is nothing to
 - Lessons live at `modules/NN_slug/README.md` (10 lessons, `01`–`10`). The lesson file is the whole lesson.
 - Keep each file's YAML frontmatter (`title`, `estimated_duration`, `prerequisites`, `domain_focus`).
 - One `#` H1 per file (= lesson title); ATX headings, no skipped levels.
-- `modules/02_reproducible_data_analysis_in_python/sources/` is untracked draft material, not part of the lesson package. Don't treat it as canon.
+- Each module's `sources/` (and Lesson 2's `reviews/`) is draft material, not part of the lesson package. Don't treat it as canon.
 
 ## Lesson conventions (from STYLE_GUIDE.md)
 

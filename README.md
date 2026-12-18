@@ -41,8 +41,8 @@ By the end of the program, a participant will be able to:
 | 1 | [Life-Sciences Data and Problem Framing](modules/01_life_sciences_data_and_problem_framing/README.md) | Cross-domain orientation | Scaffold, sources collected |
 | 2 | [Reproducible Data Analysis in Python](modules/02_reproducible_data_analysis_in_python/README.md) | Domain-agnostic engineering foundations | Full draft, six role reviews |
 | 3 | [Analysis-Ready Data Engineering](modules/03_analysis_ready_data_engineering/README.md) | Clinical and chemical tabular data | Scaffold, sources collected |
-| 4 | [Statistics and Experimental Design for Life Sciences](modules/04_statistics_and_experimental_design/README.md) | General life-sciences statistical reasoning | Draft in [`LESSON.md`](modules/04_statistics_and_experimental_design/LESSON.md) (not yet merged into the blueprint) |
-| 5 | [Classical Machine Learning](modules/05_classical_machine_learning/README.md) | Clinical and chemical-property modeling | Work-in-progress draft in [`LESSON.md`](modules/05_classical_machine_learning/LESSON.md) (practical part, case study, exercises pending) |
+| 4 | [Statistics and Experimental Design for Life Sciences](modules/04_statistics_and_experimental_design/README.md) | General life-sciences statistical reasoning | Partial draft (6 theory topics, practical part, exercises pending) |
+| 5 | [Classical Machine Learning](modules/05_classical_machine_learning/README.md) | Clinical and chemical-property modeling | Theory complete (practical part, case study, exercises pending) |
 | 6 | [Evaluation, Leakage, and Uncertainty](modules/06_evaluation_leakage_and_uncertainty/README.md) | Clinical and chemical model evaluation | Scaffold |
 | 7 | [Biomedical LLM Agent Pipelines](modules/07_biomedical_llm_agent_pipelines/README.md) | Biomedical literature and trial-record retrieval | Full draft, sources collected |
 | 8 | [Clinical-Trial Data Foundations](modules/08_clinical_trial_data_foundations/README.md) | Clinical-trial data standards and transformation | Scaffold |
