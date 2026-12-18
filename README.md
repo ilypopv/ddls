@@ -36,18 +36,18 @@ By the end of the program, a participant will be able to:
 
 ## Course Index
 
-| # | Lesson | Domain Focus |
-| ---: | --- | --- |
-| 1 | [Life-Sciences Data and Problem Framing](modules/01_life_sciences_data_and_problem_framing/README.md) | Cross-domain orientation |
-| 2 | [Reproducible Data Analysis in Python](modules/02_reproducible_data_analysis_in_python/README.md) | Domain-agnostic engineering foundations |
-| 3 | [Analysis-Ready Data Engineering](modules/03_analysis_ready_data_engineering/README.md) | Clinical and chemical tabular data |
-| 4 | [Statistics and Experimental Design for Life Sciences](modules/04_statistics_and_experimental_design/README.md) | General life-sciences statistical reasoning |
-| 5 | [Classical Machine Learning](modules/05_classical_machine_learning/README.md) | Clinical and chemical-property modeling |
-| 6 | [Evaluation, Leakage, and Uncertainty](modules/06_evaluation_leakage_and_uncertainty/README.md) | Clinical and chemical model evaluation |
-| 7 | [Biomedical LLM Agent Pipelines](modules/07_biomedical_llm_agent_pipelines/README.md) | Biomedical literature and trial-record retrieval |
-| 8 | [Clinical-Trial Data Foundations](modules/08_clinical_trial_data_foundations/README.md) | Clinical-trial data standards and transformation |
-| 9 | [Clinical-Trial Data Analysis](modules/09_clinical_trial_data_analysis/README.md) | Clinical-trial endpoint analysis |
-| 10 | [End-to-End Capstone](modules/10_end_to_end_capstone/README.md) | Integrated clinical-trial analysis or biomedical evidence agent |
+| # | Lesson | Domain Focus | Status |
+| ---: | --- | --- | --- |
+| 1 | [Life-Sciences Data and Problem Framing](modules/01_life_sciences_data_and_problem_framing/README.md) | Cross-domain orientation | Scaffold, sources collected |
+| 2 | [Reproducible Data Analysis in Python](modules/02_reproducible_data_analysis_in_python/README.md) | Domain-agnostic engineering foundations | Full draft, six role reviews |
+| 3 | [Analysis-Ready Data Engineering](modules/03_analysis_ready_data_engineering/README.md) | Clinical and chemical tabular data | Scaffold, sources collected |
+| 4 | [Statistics and Experimental Design for Life Sciences](modules/04_statistics_and_experimental_design/README.md) | General life-sciences statistical reasoning | Draft in [`LESSON.md`](modules/04_statistics_and_experimental_design/LESSON.md) (not yet merged into the blueprint) |
+| 5 | [Classical Machine Learning](modules/05_classical_machine_learning/README.md) | Clinical and chemical-property modeling | Work-in-progress draft in [`LESSON.md`](modules/05_classical_machine_learning/LESSON.md) (practical part, case study, exercises pending) |
+| 6 | [Evaluation, Leakage, and Uncertainty](modules/06_evaluation_leakage_and_uncertainty/README.md) | Clinical and chemical model evaluation | Scaffold |
+| 7 | [Biomedical LLM Agent Pipelines](modules/07_biomedical_llm_agent_pipelines/README.md) | Biomedical literature and trial-record retrieval | Full draft, sources collected |
+| 8 | [Clinical-Trial Data Foundations](modules/08_clinical_trial_data_foundations/README.md) | Clinical-trial data standards and transformation | Scaffold |
+| 9 | [Clinical-Trial Data Analysis](modules/09_clinical_trial_data_analysis/README.md) | Clinical-trial endpoint analysis | Scaffold |
+| 10 | [End-to-End Capstone](modules/10_end_to_end_capstone/README.md) | Integrated clinical-trial analysis or biomedical evidence agent | Scaffold |
 
 ## Target Audience
 
@@ -73,16 +73,21 @@ The course standardizes on a small toolset to minimize setup overhead: Python, a
 
 ```
 .
-├── README.md          # This file — course overview and index
-├── STYLE_GUIDE.md      # The course "bible": pedagogy, structure, and formatting rules
+├── README.md             # This file: course overview and index
+├── STYLE_GUIDE.md        # The course "bible": pedagogy, structure, and formatting rules
+├── 01_course_plan.md     # Authoritative per-lesson topics, scope, and exclusions
+├── AGENTS.md             # Contributor and agent instructions
+├── LICENSE               # MIT
+├── .agents/course/       # Canonical subagent prompts (single source of truth)
+├── .opencode/ .claude/ .github/   # Frontmatter-only subagent wrappers
 └── modules/
     ├── 01_life_sciences_data_and_problem_framing/
-    ├── 02_reproducible_data_analysis_in_python/
+    ├── 02_reproducible_data_analysis_in_python/   # README.md + sources/ + reviews/
     ├── ...
     └── 10_end_to_end_capstone/
 ```
 
-Each module directory contains a lesson file with metadata frontmatter, structured content following the standard lesson blueprint, and placeholder sections ready to be filled in.
+Each module directory contains a lesson file (`README.md`) with metadata frontmatter and the standard lesson blueprint. Some modules also hold `sources/` (verified research material collected by the researcher subagent; draft material, not part of the lesson package) and, for Lesson 2, `reviews/` (role reviews and their synthesis).
 
 ## Writing New Lesson Content
 
